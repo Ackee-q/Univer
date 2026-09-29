@@ -1,0 +1,41 @@
+Назва кінцевого пристрою,Сегмент мережі (VLAN),"Комутатор
+(до якого підключено кінцевий пристрій)","Порт на комутаторі
+використаний для підключення"
+PC0 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/1
+PC1 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/2
+PC3 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/3
+PC4 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/4
+PC5 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/5
+PC2 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/6
+PC6 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/7
+PC7 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/8
+PC8 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/9
+PC9 Room A,10 (Room A),"2960-24TT - Switch GR A-B, PS, Server",Fa0/10
+PC0 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/11
+PC1 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/12
+PC3 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/13
+PC4 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/14
+PC5 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/15
+PC2 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/16
+PC6 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/17
+PC7 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/18
+PC8 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/19
+PC9 Room B,20 (Room B),"2960-24TT - Switch GR A-B, PS, Server",Fa0/20
+Server0,40 (Server),"2960-24TT - Switch GR A-B, PS, Server",Fa0/21
+PC18 PS Room,30 (PS Room),"2960-24TT - Switch GR A-B, PS, Server",Fa0/22
+PC17 PS Room,30 (PS Room),"2960-24TT - Switch GR A-B, PS, Server",Fa0/23
+Laptop1 Reception,50 (Reception),2960-24TT - Switch Reception,Fa0/1
+Laptop0 Reception,50 (Reception),2960-24TT - Switch Reception,Fa0/2
+Printer0 Reception,50 (Reception),2960-24TT - Switch Reception,Fa0/3
+PC10 VIP A,60 (VIP A),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/1
+PC11 VIP A,60 (VIP A),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/2
+PC12 VIP A,60 (VIP A),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/3
+PC14 VIP A,60 (VIP A),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/4
+PC15 VIP A,60 (VIP A),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/5
+PC16 VIP A,60 (VIP A),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/6
+PC10 VIP B,70 (VIP B),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/7
+PC11 VIP B,70 (VIP B),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/8
+PC12 VIP B,70 (VIP B),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/9
+PC14 VIP B,70 (VIP B),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/10
+PC15 VIP B,70 (VIP B),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/11
+PC16 VIP B,70 (VIP B),"2960-24TT - Switch VIP A-B, ChillZone",Fa0/12
