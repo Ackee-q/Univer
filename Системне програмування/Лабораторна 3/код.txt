@@ -1,0 +1,207 @@
+; ==============================================================================
+; Лабораторна робота №3: Цикли та масиви на асемблері
+; ==============================================================================
+
+; ------------------------------------------------------------------------------
+; Програма 1 (з посібника): Обчислення суми цілих чисел від 1 до 10
+; ------------------------------------------------------------------------------
+; ==============================================================================
+; Лабораторна 3. Програма 1 (з посібника)
+; Обчислення суми цілих чисел від 1 до 10
+; ==============================================================================
+.386
+.model flat, c      ; Use C naming convention
+.stack 4096
+includelib msvcrtd
+includelib oldnames
+includelib legacy_stdio_definitions.lib ; For scanf, printf, ...
+
+.data
+    pfstr_sum db "Sum from 1 to 10 = %d", 0dh, 0ah, 0 ; Format string for printf
+    sum       DWORD ?   ; Variable to store the sum
+
+.code
+extrn printf:near
+
+main proc
+    mov eax, 0          ; Initialize register for sum (eax = 0)
+    mov ecx, 1          ; Initial value of counter (ecx = 1)
+
+calc_sum:
+    add eax, ecx        ; Add current counter value to sum
+    inc ecx             ; Increment counter by 1
+    cmp ecx, 11         ; Check if counter has reached 11 (end value)
+    jl  calc_sum        ; If less than 11, continue loop
+
+    ; After loop completion, result is in EAX
+    mov sum, eax        ; Store result in variable sum
+
+    ; Print result to the screen
+    push eax            ; Pass sum value as argument
+    push offset pfstr_sum ; Pass address of the string
+    call printf
+    add  esp, 8         ; Clean up the stack after call
+
+    xor eax, eax        ; Exit program (eax = 0)
+    ret
+main endp
+
+end
+
+; ------------------------------------------------------------------------------
+; Програма 2 (самостійно): Обчислення факторіалу числа 5 (5!)
+; ------------------------------------------------------------------------------
+; ==============================================================================
+; Лабораторна 3. Програма 2 (самостійно)
+; Обчислення факторіалу числа 5 (5!)
+; ==============================================================================
+.386
+.model flat, c      ; Use C naming convention
+.stack 4096
+includelib msvcrtd
+includelib oldnames
+includelib legacy_stdio_definitions.lib ; For scanf, printf, ...
+
+.data
+    pfstr_fact db "Factorial of 5 (5!) = %d", 0dh, 0ah, 0 ; Format string for printf
+    fact       DWORD ?  ; Variable to store the factorial
+
+.code
+extrn printf:near
+
+main proc
+    mov eax, 1          ; Початковий результат множення (eax = 1)
+    mov ecx, 1          ; Початкове значення лічильника (ecx = 1)
+
+calc_fact:
+    imul eax, ecx       ; Множимо попередній результат на поточне число (eax = eax * ecx)
+    inc  ecx            ; Збільшуємо лічильник на 1
+    cmp  ecx, 6         ; Перевіряємо, чи досяг лічильник 6 (кінцеве значення для 5!)
+    jl   calc_fact      ; Якщо менше 6, продовжуємо цикл
+
+    ; Після завершення циклу результат у EAX
+    mov fact, eax       ; Зберігаємо результат у змінну fact
+
+    ; Виведення результату на екран
+    push eax            ; Передаємо значення факторіалу як аргумент
+    push offset pfstr_fact ; Передаємо адресу форматованого рядка
+    call printf
+    add  esp, 8         ; Очищуємо стек після виклику
+
+    xor eax, eax        ; Вихід з програми (eax = 0)
+    ret
+main endp
+
+end
+
+; ------------------------------------------------------------------------------
+; Програма 3 (з посібника): Пошук максимального елемента у масиві
+; ------------------------------------------------------------------------------
+; ==============================================================================
+; Лабораторна 3. Програма 3 (з посібника)
+; Пошук максимального елемента у масиві
+; ==============================================================================
+.386
+.model flat, c      ; Use C naming convention
+.stack 4096
+includelib msvcrtd
+includelib oldnames
+includelib legacy_stdio_definitions.lib ; For scanf, printf, ...
+
+.data
+    arr       DWORD 5, 12, 17, 9, 15, 3 ; Array with 6 elements
+    arr_size  DWORD 6                   ; Number of elements in the array
+    pfstr_max db "Maximum element = %d", 0dh, 0ah, 0 ; Format string for printf
+    max_elem  DWORD ?                   ; Variable to store the maximum element
+
+.code
+extrn printf:near
+
+main proc
+    mov ecx, arr_size   ; Load the number of elements in the array
+    mov esi, offset arr ; Load the address of the first array element into ESI
+    mov eax, [esi]      ; Load the first element of the array into EAX (assume this is the maximum)
+
+find_max:
+    cmp ecx, 0          ; Check if there are more elements
+    je  max_found       ; If no more elements, jump to print result
+
+    add esi, 4          ; Move to the next element of the array (4 bytes)
+    cmp eax, [esi]      ; Compare current maximum element with the new one
+    jge skip            ; If current element is greater than or equal to new one, skip replacement
+    mov eax, [esi]      ; If new element is greater, update the maximum element
+
+skip:
+    loop find_max       ; Continue loop
+
+max_found:
+    mov max_elem, eax   ; Store the maximum element in variable
+
+    ; Print the maximum element to the screen
+    push eax            ; Pass the maximum element value as an argument
+    push offset pfstr_max ; Pass the address of the format string
+    call printf
+    add  esp, 8         ; Clean up the stack after call
+
+    xor eax, eax        ; Exit the program (eax = 0)
+    ret
+main endp
+
+end
+
+; ------------------------------------------------------------------------------
+; Програма 4 (самостійно): Пошук кількості нулів у масиві
+; ------------------------------------------------------------------------------
+; ==============================================================================
+; Лабораторна 3. Програма 4 (самостійно)
+; Пошук кількості нулів у масиві
+; ==============================================================================
+.386
+.model flat, c      ; Use C naming convention
+.stack 4096
+includelib msvcrtd
+includelib oldnames
+includelib legacy_stdio_definitions.lib ; For scanf, printf, ...
+
+.data
+    arr        DWORD 5, 0, 17, 0, 15, 0, 3 ; Масив із 7 елементів (містить 3 нулі)
+    arr_size   DWORD 7                     ; Кількість елементів у масиві
+    pfstr_zero db "Number of zeros in array = %d", 0dh, 0ah, 0 ; Рядок формату для printf
+    zero_count DWORD ?                     ; Змінна для збереження кількості нулів
+
+.code
+extrn printf:near
+
+main proc
+    mov ecx, arr_size   ; Завантажуємо кількість елементів масиву в ECX
+    mov esi, offset arr ; Завантажуємо адресу першого елемента масиву в ESI
+    mov ebx, 0          ; Ініціалізуємо лічильник нулів (ebx = 0)
+
+count_loop:
+    cmp ecx, 0          ; Перевіряємо, чи залишилися ще елементи
+    je  loop_done       ; Якщо елементів більше немає, переходимо до виведення результату
+
+    mov eax, [esi]      ; Завантажуємо поточний елемент масиву в регістр EAX
+    cmp eax, 0          ; Порівнюємо поточний елемент із нулем
+    jne not_zero        ; Якщо елемент не дорівнює 0, пропускаємо збільшення лічильника
+    inc ebx             ; Якщо елемент дорівнює 0, збільшуємо лічильник нулів на 1
+
+not_zero:
+    add esi, 4          ; Переходимо до наступного елемента масиву (+4 байти)
+    dec ecx             ; Зменшуємо лічильник залишкових елементів на 1
+    jmp count_loop      ; Повторюємо цикл
+
+loop_done:
+    mov zero_count, ebx ; Зберігаємо знайдену кількість нулів у змінну zero_count
+
+    ; Виведення кількості нулів на екран
+    push ebx            ; Передаємо кількість нулів як аргумент
+    push offset pfstr_zero ; Передаємо адресу рядка формату
+    call printf
+    add  esp, 8         ; Очищуємо стек після виклику
+
+    xor eax, eax        ; Вихід з програми (eax = 0)
+    ret
+main endp
+
+end
