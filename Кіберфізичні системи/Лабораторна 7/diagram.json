@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "author": "Гаврилюк Владислав КІ2-23-3",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 20, "left": 20, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -95,
+      "left": 210,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMenu",
+      "top": 40,
+      "left": 210,
+      "attrs": { "color": "blue", "label": "MENU" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnUp",
+      "top": 40,
+      "left": 295,
+      "attrs": { "color": "green", "label": "UP" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnDown",
+      "top": 120,
+      "left": 210,
+      "attrs": { "color": "yellow", "label": "DOWN" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMeasure",
+      "top": 120,
+      "left": 295,
+      "attrs": { "color": "red", "label": "MEASURE" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledLaser",
+      "top": -75,
+      "left": -75,
+      "attrs": { "color": "red", "label": "LASER" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -10,
+      "left": -75,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "irSensor",
+      "top": 225,
+      "left": 185,
+      "attrs": { "travelLength": "30", "value": "1380", "label": "MLX90614 IR" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-15", "h-90" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-25", "h-190" ] ],
+    [ "oled1:SCL", "esp:D22", "cyan", [ "v-10", "h-65" ] ],
+    [ "oled1:SDA", "esp:D21", "green", [ "v-5", "h-60" ] ],
+    [ "btnMenu:1.l", "esp:D18", "blue", [ "h-40" ] ],
+    [ "btnMenu:2.l", "esp:GND.1", "black", [ "h-25" ] ],
+    [ "btnUp:1.l", "esp:D19", "limegreen", [ "v-15", "h-120" ] ],
+    [ "btnUp:2.l", "esp:GND.1", "black", [ "v15", "h-115" ] ],
+    [ "btnDown:1.l", "esp:D23", "gold", [ "h-45" ] ],
+    [ "btnDown:2.l", "esp:GND.1", "black", [ "h-25" ] ],
+    [ "btnMeasure:1.l", "esp:D4", "red", [ "v55", "h-130" ] ],
+    [ "btnMeasure:2.l", "esp:GND.1", "black", [ "v20", "h-115" ] ],
+    [ "esp:D2", "r1:2", "red", [ "h-65" ] ],
+    [ "r1:1", "ledLaser:A", "red", [ "v0" ] ],
+    [ "ledLaser:C", "esp:GND.2", "black", [ "h45" ] ],
+    [ "irSensor:VCC", "esp:3V3", "red", [ "v-20", "h-190" ] ],
+    [ "irSensor:GND", "esp:GND.2", "black", [ "v15", "h-160" ] ],
+    [ "irSensor:SIG", "esp:D34", "orange", [ "v25", "h-210", "v-140" ] ]
+  ],
+  "dependencies": {}
+}

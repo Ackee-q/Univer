@@ -1,0 +1,1912 @@
+[
+  {
+    "id": "tab_ex1",
+    "type": "tab",
+    "label": "Приклад 1 - Dashboard & Trigger",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "tab_ex2",
+    "type": "tab",
+    "label": "Приклад 2 - Автоматизація освітлення",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "tab_ex3",
+    "type": "tab",
+    "label": "Приклад 3 - ESP32 MQTT",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "tab_var3",
+    "type": "tab",
+    "label": "Рівень 2 - Варіант 3 (Штори та деактивація)",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "ui_base_cfg",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": true,
+        "reset": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#0094CE",
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-backgroundColor": {
+          "value": "#fafafa",
+          "edited": false
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-textColor": {
+          "value": "#1bbfff",
+          "edited": false
+        },
+        "group-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "widget-textColor": {
+          "value": "#111111",
+          "edited": false
+        },
+        "widget-backgroundColor": {
+          "value": "#0094ce",
+          "edited": false
+        },
+        "widget-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "Node-RED Dashboard",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "tab_dash1",
+    "type": "ui_tab",
+    "name": "Закладка 1",
+    "icon": "dashboard",
+    "order": 1
+  },
+  {
+    "id": "group_dash1",
+    "type": "ui_group",
+    "name": "Група 1",
+    "tab": "tab_dash1",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "tab_dash2",
+    "type": "ui_tab",
+    "name": "Dashboard ESP32",
+    "icon": "dashboard",
+    "order": 2
+  },
+  {
+    "id": "group_dash2",
+    "type": "ui_group",
+    "name": "Main",
+    "tab": "tab_dash2",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "tab_dash3",
+    "type": "ui_tab",
+    "name": "Варіант 3 - Штори",
+    "icon": "dashboard",
+    "order": 3
+  },
+  {
+    "id": "group_dash3",
+    "type": "ui_group",
+    "name": "Керування кімнатою",
+    "tab": "tab_dash3",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "broker_local",
+    "type": "mqtt-broker",
+    "name": "Mosquitto Localhost",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "",
+    "usetls": false,
+    "compatmode": true,
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "ex1_inject_start",
+    "type": "inject",
+    "z": "tab_ex1",
+    "name": "Початок",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "topic1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 120,
+    "y": 100,
+    "wires": [
+      [
+        "ex1_delay_1s",
+        "ex1_delay_2s",
+        "ex1_delay_3s",
+        "ex1_delay_4s",
+        "ex1_change_set5",
+        "ex1_fn_datetime"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_delay_1s",
+    "type": "delay",
+    "z": "tab_ex1",
+    "name": "delay 1s",
+    "pauseType": "delay",
+    "timeout": "1",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": false,
+    "x": 300,
+    "y": 60,
+    "wires": [
+      [
+        "ex1_change_set1"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_set1",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "set1",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "один",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 460,
+    "y": 60,
+    "wires": [
+      [
+        "ex1_debug1"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_delay_2s",
+    "type": "delay",
+    "z": "tab_ex1",
+    "name": "delay 2s",
+    "pauseType": "delay",
+    "timeout": "2",
+    "timeoutUnits": "seconds",
+    "x": 300,
+    "y": 100,
+    "wires": [
+      [
+        "ex1_change_set2"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_set2",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "set2",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "два",
+        "tot": "str"
+      }
+    ],
+    "x": 460,
+    "y": 100,
+    "wires": [
+      [
+        "ex1_debug1"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_delay_3s",
+    "type": "delay",
+    "z": "tab_ex1",
+    "name": "delay 3s",
+    "pauseType": "delay",
+    "timeout": "3",
+    "timeoutUnits": "seconds",
+    "x": 300,
+    "y": 140,
+    "wires": [
+      [
+        "ex1_change_set3"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_set3",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "set3",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "три",
+        "tot": "str"
+      }
+    ],
+    "x": 460,
+    "y": 140,
+    "wires": [
+      [
+        "ex1_debug1"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_delay_4s",
+    "type": "delay",
+    "z": "tab_ex1",
+    "name": "delay 4s",
+    "pauseType": "delay",
+    "timeout": "4",
+    "timeoutUnits": "seconds",
+    "x": 300,
+    "y": 180,
+    "wires": [
+      [
+        "ex1_change_set4"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_set4",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "set4",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "чотири",
+        "tot": "str"
+      }
+    ],
+    "x": 460,
+    "y": 180,
+    "wires": [
+      [
+        "ex1_debug1"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_set5",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "set5",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "п’ять",
+        "tot": "str"
+      }
+    ],
+    "x": 460,
+    "y": 220,
+    "wires": [
+      [
+        "ex1_debug1"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_debug1",
+    "type": "debug",
+    "z": "tab_ex1",
+    "name": "Debug1",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 620,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "ex1_fn_datetime",
+    "type": "function",
+    "z": "tab_ex1",
+    "name": "ДатаЧас",
+    "func": "// створюємо об'єкт типу Date\n// в аргументах пишемо мілісекунди - беруться з payload\nvar date1 = new Date(msg.payload);\n// відображення дати у вигляді символьного рядку\nmsg.payload = 'Дата початку: ' + date1.toLocaleString();\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 300,
+    "y": 280,
+    "wires": [
+      [
+        "ex1_ui_text_date",
+        "ex1_debug2"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_ui_text_date",
+    "type": "ui_text",
+    "z": "tab_ex1",
+    "group": "group_dash1",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Дата",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "x": 490,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "ex1_debug2",
+    "type": "debug",
+    "z": "tab_ex1",
+    "name": "Debug2",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 490,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "ex1_slider_temp",
+    "type": "ui_slider",
+    "z": "tab_ex1",
+    "name": "",
+    "label": "Задана температура",
+    "tooltip": "",
+    "group": "group_dash1",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "passthru": true,
+    "outs": "all",
+    "topic": "",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "x": 140,
+    "y": 420,
+    "wires": [
+      [
+        "ex1_gauge",
+        "ex1_fn_to_text",
+        "ex1_switch_temp"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_gauge",
+    "type": "ui_gauge",
+    "z": "tab_ex1",
+    "name": "",
+    "label": "gauge",
+    "group": "group_dash1",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "gtype": "gage",
+    "title": "gauge",
+    "label_font": "",
+    "label_color": "",
+    "layout": "col-center",
+    "format": "{{value}}",
+    "unit": "units",
+    "min": 0,
+    "max": 100,
+    "colors": [
+      "#00B500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "80",
+    "seg2": "90",
+    "x": 470,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "ex1_fn_to_text",
+    "type": "function",
+    "z": "tab_ex1",
+    "name": "В текст",
+    "func": "msg.payload = msg.payload.toString();\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 320,
+    "y": 440,
+    "wires": [
+      [
+        "ex1_audio_out"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_audio_out",
+    "type": "ui_audio",
+    "z": "tab_ex1",
+    "name": "",
+    "group": "group_dash1",
+    "voice": "Google русский (ru-RU)",
+    "always": "",
+    "x": 480,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "ex1_switch_temp",
+    "type": "switch",
+    "z": "tab_ex1",
+    "name": "switch",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "btwn",
+        "v": "0",
+        "vt": "num",
+        "v2": "50",
+        "v2t": "num"
+      },
+      {
+        "t": "gte",
+        "v": "51",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 320,
+    "y": 520,
+    "wires": [
+      [
+        "ex1_change_norma"
+      ],
+      [
+        "ex1_change_alarm"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_norma",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "Norma",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "НОРМА",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "color",
+        "pt": "msg",
+        "to": "GREEN",
+        "tot": "str"
+      }
+    ],
+    "x": 470,
+    "y": 500,
+    "wires": [
+      [
+        "ex1_button_status"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_change_alarm",
+    "type": "change",
+    "z": "tab_ex1",
+    "name": "Alarm",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "АВАРІЯ",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "color",
+        "pt": "msg",
+        "to": "RED",
+        "tot": "str"
+      }
+    ],
+    "x": 470,
+    "y": 540,
+    "wires": [
+      [
+        "ex1_button_status"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_button_status",
+    "type": "ui_button",
+    "z": "tab_ex1",
+    "name": "",
+    "group": "group_dash1",
+    "order": 4,
+    "width": 0,
+    "height": 0,
+    "passthru": false,
+    "label": "{{msg.payload}}",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "{{msg.color}}",
+    "icon": "",
+    "payload": "",
+    "payloadType": "str",
+    "topic": "",
+    "x": 620,
+    "y": 520,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ex1_inject_timestamp",
+    "type": "inject",
+    "z": "tab_ex1",
+    "name": "метка времени",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 640,
+    "wires": [
+      [
+        "ex1_trigger_watchdog"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_inject_reset",
+    "type": "inject",
+    "z": "tab_ex1",
+    "name": "запустити / reset",
+    "props": [
+      {
+        "p": "reset",
+        "v": "true",
+        "vt": "bool"
+      },
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "reset",
+    "payloadType": "str",
+    "x": 130,
+    "y": 700,
+    "wires": [
+      [
+        "ex1_trigger_watchdog"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_trigger_watchdog",
+    "type": "trigger",
+    "z": "tab_ex1",
+    "name": "триггер 3s",
+    "op1": "",
+    "op2": "0",
+    "op1type": "nul",
+    "op2type": "str",
+    "duration": "3",
+    "extend": true,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "outputs": 1,
+    "x": 350,
+    "y": 660,
+    "wires": [
+      [
+        "ex1_debug7"
+      ]
+    ]
+  },
+  {
+    "id": "ex1_debug7",
+    "type": "debug",
+    "z": "tab_ex1",
+    "name": "debug 7",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 520,
+    "y": 660,
+    "wires": []
+  },
+  {
+    "id": "ex2_mqtt_in_motion",
+    "type": "mqtt in",
+    "z": "tab_ex2",
+    "name": "Hall Motion Sensor",
+    "topic": "home/state/motion",
+    "qos": "2",
+    "datatype": "auto",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "x": 130,
+    "y": 100,
+    "wires": [
+      [
+        "ex2_debug4",
+        "ex2_sw_motion",
+        "ex2_trigger_off"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_inject_open",
+    "type": "inject",
+    "z": "tab_ex2",
+    "name": "open",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "open",
+    "payloadType": "str",
+    "x": 110,
+    "y": 160,
+    "wires": [
+      [
+        "ex2_sw_motion",
+        "ex2_trigger_off"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_inject_close",
+    "type": "inject",
+    "z": "tab_ex2",
+    "name": "close",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "close",
+    "payloadType": "str",
+    "x": 110,
+    "y": 200,
+    "wires": [
+      [
+        "ex2_sw_motion",
+        "ex2_trigger_off"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_debug4",
+    "type": "debug",
+    "z": "tab_ex2",
+    "name": "debug 4",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 370,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "ex2_sw_motion",
+    "type": "switch",
+    "z": "tab_ex2",
+    "name": "movement detect?",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "open",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 370,
+    "y": 120,
+    "wires": [
+      [
+        "ex2_sw_light_enable"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_sw_light_enable",
+    "type": "switch",
+    "z": "tab_ex2",
+    "name": "Light Enable?",
+    "property": "Light_enabled",
+    "propertyType": "flow",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "yes",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 550,
+    "y": 120,
+    "wires": [
+      [
+        "ex2_ch_adj"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_ch_adj",
+    "type": "change",
+    "z": "tab_ex2",
+    "name": "Light adjustment",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Light_Brightness",
+        "tot": "flow"
+      }
+    ],
+    "x": 730,
+    "y": 120,
+    "wires": [
+      [
+        "ex2_mqtt_out_dimmer",
+        "ex2_debug5"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_trigger_off",
+    "type": "trigger",
+    "z": "tab_ex2",
+    "name": "Switch off delay",
+    "op1": "",
+    "op2": "0",
+    "op1type": "nul",
+    "op2type": "str",
+    "duration": "8",
+    "extend": false,
+    "units": "s",
+    "reset": "open",
+    "bytopic": "all",
+    "outputs": 1,
+    "x": 430,
+    "y": 200,
+    "wires": [
+      [
+        "ex2_mqtt_out_dimmer",
+        "ex2_debug6"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_mqtt_out_dimmer",
+    "type": "mqtt out",
+    "z": "tab_ex2",
+    "name": "Hall Light Dimmer",
+    "topic": "home/command/dimmer",
+    "qos": "",
+    "retain": "",
+    "broker": "broker_local",
+    "x": 890,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "ex2_debug5",
+    "type": "debug",
+    "z": "tab_ex2",
+    "name": "debug 5",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 890,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "ex2_debug6",
+    "type": "debug",
+    "z": "tab_ex2",
+    "name": "debug 6",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 670,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "ex2_mqtt_in_light",
+    "type": "mqtt in",
+    "z": "tab_ex2",
+    "name": "Hall Light Sensor",
+    "topic": "home/state/light",
+    "qos": "2",
+    "datatype": "auto",
+    "broker": "broker_local",
+    "x": 130,
+    "y": 340,
+    "wires": [
+      [
+        "ex2_sw_light_thresh"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_inject_dark",
+    "type": "inject",
+    "z": "tab_ex2",
+    "name": "2 (Темно)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "2",
+    "payloadType": "num",
+    "x": 130,
+    "y": 390,
+    "wires": [
+      [
+        "ex2_sw_light_thresh"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_inject_light",
+    "type": "inject",
+    "z": "tab_ex2",
+    "name": "100 (Світло)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "100",
+    "payloadType": "num",
+    "x": 130,
+    "y": 430,
+    "wires": [
+      [
+        "ex2_sw_light_thresh"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_sw_light_thresh",
+    "type": "switch",
+    "z": "tab_ex2",
+    "name": "Light Threshold Selector",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "lt",
+        "v": "10",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "x": 390,
+    "y": 360,
+    "wires": [
+      [
+        "ex2_ch_enable_light"
+      ],
+      [
+        "ex2_ch_disable_light"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_ch_enable_light",
+    "type": "change",
+    "z": "tab_ex2",
+    "name": "Enable Light",
+    "rules": [
+      {
+        "t": "set",
+        "p": "Light_enabled",
+        "pt": "flow",
+        "to": "yes",
+        "tot": "str"
+      }
+    ],
+    "x": 630,
+    "y": 330,
+    "wires": [
+      [
+        "ex2_fn_chk_light"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_ch_disable_light",
+    "type": "change",
+    "z": "tab_ex2",
+    "name": "Disable Light",
+    "rules": [
+      {
+        "t": "set",
+        "p": "Light_enabled",
+        "pt": "flow",
+        "to": "no",
+        "tot": "str"
+      }
+    ],
+    "x": 630,
+    "y": 390,
+    "wires": [
+      [
+        "ex2_fn_chk_light"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_fn_chk_light",
+    "type": "function",
+    "z": "tab_ex2",
+    "name": "function 3 (перевірка flow)",
+    "func": "var gl = flow.get('Light_enabled');\nmsg.payload = 'Light_enabled = ' + gl;\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 870,
+    "y": 360,
+    "wires": [
+      [
+        "ex2_debug8"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_debug8",
+    "type": "debug",
+    "z": "tab_ex2",
+    "name": "debug 8",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 1070,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "ex2_inject_night",
+    "type": "inject",
+    "z": "tab_ex2",
+    "name": "Reduce Brightness at 21 00",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "00 21 * * *",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "1",
+    "payloadType": "num",
+    "x": 180,
+    "y": 520,
+    "wires": [
+      [
+        "ex2_ch_brightness"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_inject_morning",
+    "type": "inject",
+    "z": "tab_ex2",
+    "name": "Normal Brightness at 6 00",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "00 06 * * *",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "100",
+    "payloadType": "num",
+    "x": 180,
+    "y": 570,
+    "wires": [
+      [
+        "ex2_ch_brightness"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_ch_brightness",
+    "type": "change",
+    "z": "tab_ex2",
+    "name": "Light adjustment",
+    "rules": [
+      {
+        "t": "set",
+        "p": "Light_Brightness",
+        "pt": "flow",
+        "to": "payload",
+        "tot": "msg"
+      }
+    ],
+    "x": 480,
+    "y": 540,
+    "wires": [
+      [
+        "ex2_fn_chk_bright"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_fn_chk_bright",
+    "type": "function",
+    "z": "tab_ex2",
+    "name": "перевірка flow.Light_Brightness",
+    "func": "msg.payload = 'Current Brightness = ' + flow.get('Light_Brightness');\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 750,
+    "y": 540,
+    "wires": [
+      [
+        "ex2_debug9"
+      ]
+    ]
+  },
+  {
+    "id": "ex2_debug9",
+    "type": "debug",
+    "z": "tab_ex2",
+    "name": "debug 9",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 1000,
+    "y": 540,
+    "wires": []
+  },
+  {
+    "id": "ex3_mqtt_temp",
+    "type": "mqtt in",
+    "z": "tab_ex3",
+    "name": "",
+    "topic": "esp32/temperature",
+    "qos": "2",
+    "datatype": "auto",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "x": 230,
+    "y": 160,
+    "wires": [
+      [
+        "ex3_debug_temp",
+        "ex3_chart_temp"
+      ]
+    ]
+  },
+  {
+    "id": "ex3_inject_temp1",
+    "type": "inject",
+    "z": "tab_ex3",
+    "name": "Тест 24.5 °C",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "24.5",
+    "payloadType": "num",
+    "x": 210,
+    "y": 100,
+    "wires": [
+      [
+        "ex3_debug_temp",
+        "ex3_chart_temp"
+      ]
+    ]
+  },
+  {
+    "id": "ex3_debug_temp",
+    "type": "debug",
+    "z": "tab_ex3",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "x": 450,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "ex3_chart_temp",
+    "type": "ui_chart",
+    "z": "tab_ex3",
+    "name": "",
+    "group": "group_dash2",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "label": "Temperature",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "",
+    "dot": false,
+    "ymin": "",
+    "ymax": "",
+    "removeOlder": 1,
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e",
+      "#2ca02c",
+      "#98df8a",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "useOldStyle": false,
+    "x": 450,
+    "y": 200,
+    "wires": [
+      [],
+      []
+    ]
+  },
+  {
+    "id": "ex3_mqtt_toggle",
+    "type": "mqtt in",
+    "z": "tab_ex3",
+    "name": "",
+    "topic": "esp32/led/toggle",
+    "qos": "2",
+    "datatype": "auto",
+    "broker": "broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "x": 220,
+    "y": 340,
+    "wires": [
+      [
+        "ex3_ui_switch_led",
+        "ex3_debug_toggle"
+      ]
+    ]
+  },
+  {
+    "id": "ex3_debug_toggle",
+    "type": "debug",
+    "z": "tab_ex3",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "x": 430,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "ex3_ui_switch_led",
+    "type": "ui_switch",
+    "z": "tab_ex3",
+    "name": "",
+    "label": "LED",
+    "tooltip": "",
+    "group": "group_dash2",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "passthru": true,
+    "decouple": "false",
+    "topic": "",
+    "style": "",
+    "onvalue": "on",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "off",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "x": 430,
+    "y": 380,
+    "wires": [
+      [
+        "ex3_mqtt_out_led"
+      ]
+    ]
+  },
+  {
+    "id": "ex3_mqtt_out_led",
+    "type": "mqtt out",
+    "z": "tab_ex3",
+    "name": "",
+    "topic": "esp32/led",
+    "qos": "",
+    "retain": "",
+    "broker": "broker_local",
+    "x": 600,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "v3_switch_active",
+    "type": "ui_switch",
+    "z": "tab_var3",
+    "name": "Головна деактивація",
+    "label": "Система автоматизації (Активна)",
+    "tooltip": "Повна деактивація всіх сценаріїв",
+    "group": "group_dash3",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "passthru": true,
+    "decouple": "false",
+    "topic": "system_status",
+    "style": "",
+    "onvalue": "true",
+    "onvalueType": "bool",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "false",
+    "offvalueType": "bool",
+    "officon": "",
+    "offcolor": "",
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "v3_ch_system_state"
+      ]
+    ]
+  },
+  {
+    "id": "v3_init_active",
+    "type": "inject",
+    "z": "tab_var3",
+    "name": "Ініціалізація (Активно)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "x": 170,
+    "y": 60,
+    "wires": [
+      [
+        "v3_ch_system_state"
+      ]
+    ]
+  },
+  {
+    "id": "v3_ch_system_state",
+    "type": "change",
+    "z": "tab_var3",
+    "name": "Зберегти flow.system_active",
+    "rules": [
+      {
+        "t": "set",
+        "p": "system_active",
+        "pt": "flow",
+        "to": "payload",
+        "tot": "msg"
+      }
+    ],
+    "x": 470,
+    "y": 100,
+    "wires": [
+      [
+        "v3_debug_state"
+      ]
+    ]
+  },
+  {
+    "id": "v3_debug_state",
+    "type": "debug",
+    "z": "tab_var3",
+    "name": "Стан системи",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 720,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "v3_mqtt_light",
+    "type": "mqtt in",
+    "z": "tab_var3",
+    "name": "Датчик освітленості (MQTT)",
+    "topic": "home/state/light_v3",
+    "qos": "2",
+    "datatype": "auto",
+    "broker": "broker_local",
+    "x": 170,
+    "y": 220,
+    "wires": [
+      [
+        "v3_sw_active_filter"
+      ]
+    ]
+  },
+  {
+    "id": "v3_slider_lux",
+    "type": "ui_slider",
+    "z": "tab_var3",
+    "name": "Освітленість (Люкс)",
+    "label": "Освітленість датчика (люкс)",
+    "group": "group_dash3",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "passthru": true,
+    "outs": "all",
+    "topic": "light",
+    "min": 0,
+    "max": 1000,
+    "step": 5,
+    "x": 160,
+    "y": 280,
+    "wires": [
+      [
+        "v3_sw_active_filter"
+      ]
+    ]
+  },
+  {
+    "id": "v3_inject_dark_test",
+    "type": "inject",
+    "z": "tab_var3",
+    "name": "Тест: Темно (20 лк)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "20",
+    "payloadType": "num",
+    "x": 160,
+    "y": 340,
+    "wires": [
+      [
+        "v3_sw_active_filter"
+      ]
+    ]
+  },
+  {
+    "id": "v3_inject_bright_test",
+    "type": "inject",
+    "z": "tab_var3",
+    "name": "Тест: Світло (300 лк)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "300",
+    "payloadType": "num",
+    "x": 160,
+    "y": 380,
+    "wires": [
+      [
+        "v3_sw_active_filter"
+      ]
+    ]
+  },
+  {
+    "id": "v3_sw_active_filter",
+    "type": "switch",
+    "z": "tab_var3",
+    "name": "Система активна?",
+    "property": "system_active",
+    "propertyType": "flow",
+    "rules": [
+      {
+        "t": "true"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 430,
+    "y": 280,
+    "wires": [
+      [
+        "v3_fn_weekend_check"
+      ]
+    ]
+  },
+  {
+    "id": "v3_fn_weekend_check",
+    "type": "function",
+    "z": "tab_var3",
+    "name": "Перевірка дня тижня (Вихідні?)",
+    "func": "var d = new Date();\nvar day = d.getDay(); // 0 = Неділя, 6 = Субота\nvar isWeekend = (day === 0 || day === 6);\n\n// Підтримка тестування вихідного дня:\nif (flow.get('force_weekend') !== undefined) {\n    isWeekend = flow.get('force_weekend');\n}\n\nif (isWeekend) {\n    node.status({fill:'green', shape:'dot', text:'Вихідний день: сценарій активний'});\n    return msg;\n} else {\n    node.status({fill:'yellow', shape:'ring', text:'Будній день: сценарій вимкнено'});\n    return null;\n}",
+    "outputs": 1,
+    "noerr": 0,
+    "x": 680,
+    "y": 280,
+    "wires": [
+      [
+        "v3_sw_is_dark"
+      ]
+    ]
+  },
+  {
+    "id": "v3_sw_is_dark",
+    "type": "switch",
+    "z": "tab_var3",
+    "name": "Темно на вулиці? (< 50 лк)",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "lt",
+        "v": "50",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 950,
+    "y": 280,
+    "wires": [
+      [
+        "v3_trigger_relay",
+        "v3_ch_dimmer_on"
+      ]
+    ]
+  },
+  {
+    "id": "v3_trigger_relay",
+    "type": "trigger",
+    "z": "tab_var3",
+    "name": "Реле закриття штор (5 сек)",
+    "op1": "RELAY_ON",
+    "op2": "RELAY_OFF",
+    "op1type": "str",
+    "op2type": "str",
+    "duration": "5",
+    "extend": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "outputs": 1,
+    "x": 1220,
+    "y": 260,
+    "wires": [
+      [
+        "v3_mqtt_curtains",
+        "v3_ui_curtains_status",
+        "v3_debug_relay"
+      ]
+    ]
+  },
+  {
+    "id": "v3_mqtt_curtains",
+    "type": "mqtt out",
+    "z": "tab_var3",
+    "name": "Топік штор (home/command/curtains)",
+    "topic": "home/command/curtains",
+    "qos": "2",
+    "retain": "",
+    "broker": "broker_local",
+    "x": 1530,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "v3_ui_curtains_status",
+    "type": "ui_text",
+    "z": "tab_var3",
+    "group": "group_dash3",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Стан реле штор:",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "x": 1510,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "v3_debug_relay",
+    "type": "debug",
+    "z": "tab_var3",
+    "name": "Лог реле штор",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 1500,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "v3_ch_dimmer_on",
+    "type": "change",
+    "z": "tab_var3",
+    "name": "Димер 80% (вечір)",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "80",
+        "tot": "num"
+      }
+    ],
+    "x": 1210,
+    "y": 340,
+    "wires": [
+      [
+        "v3_mqtt_dimmer",
+        "v3_debug_dimmer"
+      ]
+    ]
+  },
+  {
+    "id": "v3_mqtt_dimmer",
+    "type": "mqtt out",
+    "z": "tab_var3",
+    "name": "Топік димера",
+    "topic": "home/command/dimmer_v3",
+    "qos": "2",
+    "retain": "",
+    "broker": "broker_local",
+    "x": 1500,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "v3_debug_dimmer",
+    "type": "debug",
+    "z": "tab_var3",
+    "name": "Лог димера",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 1490,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "v3_inject_force_weekend",
+    "type": "inject",
+    "z": "tab_var3",
+    "name": "Тест: Режим Вихідного Дня (TRUE)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.2,
+    "topic": "",
+    "payload": "true",
+    "payloadType": "bool",
+    "x": 210,
+    "y": 460,
+    "wires": [
+      [
+        "v3_ch_force_weekend"
+      ]
+    ]
+  },
+  {
+    "id": "v3_inject_force_weekday",
+    "type": "inject",
+    "z": "tab_var3",
+    "name": "Тест: Режим Буднього Дня (FALSE)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "false",
+    "payloadType": "bool",
+    "x": 210,
+    "y": 500,
+    "wires": [
+      [
+        "v3_ch_force_weekend"
+      ]
+    ]
+  },
+  {
+    "id": "v3_ch_force_weekend",
+    "type": "change",
+    "z": "tab_var3",
+    "name": "Зберегти force_weekend",
+    "rules": [
+      {
+        "t": "set",
+        "p": "force_weekend",
+        "pt": "flow",
+        "to": "payload",
+        "tot": "msg"
+      }
+    ],
+    "x": 520,
+    "y": 480,
+    "wires": [
+      [
+        "v3_debug_weekend_mode"
+      ]
+    ]
+  },
+  {
+    "id": "v3_debug_weekend_mode",
+    "type": "debug",
+    "z": "tab_var3",
+    "name": "Режим тесту вихідних",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "x": 770,
+    "y": 480,
+    "wires": []
+  }
+]

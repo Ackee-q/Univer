@@ -1,0 +1,55 @@
+vladyslav@ubuntu-cps:~$ influx -precision rfc3339
+Connected to http://localhost:8086 version 1.6.7~rc0
+InfluxDB shell version: 1.6.7~rc0
+> USE mydb
+Using database mydb
+> SELECT "humidity", "temp_location", "sensor_node" FROM "air_climate" WHERE time > now() - 1h LIMIT 10
+name: air_climate
+time                 humidity temp_location sensor_node
+----                 -------- ------------- -----------
+2026-11-25T12:26:00Z 46.07    room          node_01
+2026-11-25T12:26:00Z 51.89    kitchen       node_02
+2026-11-25T12:27:00Z 45.53    room          node_01
+2026-11-25T12:27:00Z 52.1     kitchen       node_02
+2026-11-25T12:28:00Z 44.91    room          node_01
+2026-11-25T12:28:00Z 52.1     kitchen       node_02
+2026-11-25T12:29:00Z 45.22    room          node_01
+2026-11-25T12:29:00Z 51.92    kitchen       node_02
+2026-11-25T12:30:00Z 44.62    room          node_01
+2026-11-25T12:30:00Z 51.46    kitchen       node_02
+> SELECT MEAN("soil_moisture") FROM "soil_hygrometer" WHERE time >= '2026-11-25T12:20:00Z' AND time <= '2026-11-25T13:20:00Z' GROUP BY time(10m)
+name: soil_hygrometer
+time                 mean
+----                 ----
+2026-11-25T12:20:00Z 54.0145
+2026-11-25T12:30:00Z 52.416999999999994
+2026-11-25T12:40:00Z 50.894000000000005
+2026-11-25T12:50:00Z 63.7
+2026-11-25T13:00:00Z 62.09299999999998
+2026-11-25T13:10:00Z 60.50250000000001
+2026-11-25T13:20:00Z 59.68
+> SELECT MEAN("soil_moisture") FROM "soil_hygrometer" WHERE time >= '2026-11-25T12:20:00Z' AND time <= '2026-11-25T13:20:00Z' GROUP BY time(10m), "temp_location"
+name: soil_hygrometer
+tags: temp_location=kitchen
+time                 mean
+----                 ----
+2026-11-25T12:20:00Z 51.739
+2026-11-25T12:30:00Z 50.153
+2026-11-25T12:40:00Z 48.67700000000001
+2026-11-25T12:50:00Z 61.532
+2026-11-25T13:00:00Z 59.87399999999999
+2026-11-25T13:10:00Z 58.246
+2026-11-25T13:20:00Z 57.31
+
+name: soil_hygrometer
+tags: temp_location=room
+time                 mean
+----                 ----
+2026-11-25T12:20:00Z 56.29
+2026-11-25T12:30:00Z 54.681
+2026-11-25T12:40:00Z 53.111000000000004
+2026-11-25T12:50:00Z 65.868
+2026-11-25T13:00:00Z 64.31199999999998
+2026-11-25T13:10:00Z 62.759
+2026-11-25T13:20:00Z 62.05
+> exit
